@@ -1,0 +1,49 @@
+:root {
+    --color-bg: #0b0b0d;
+    --color-bg-soft: #101014;
+    --color-text: #f5f5f5;
+    --color-muted: #c4c4c4;
+    --color-accent: #d6a654;
+    /* Gold */
+    --header-height: 84px;
+
+    --font-main: "Inter", sans-serif;
+    --font-title: "Cinzel", serif;
+
+    --transition-fast: 0.25s ease;
+    --transition-slow: 0.6s ease;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Subtle cinematic grain layer */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    mix-blend-mode: overlay;
+    background-image: url("https://i.imgur.com/8fK4ZqD.png");
+    z-index: 1000;
+}
+
+/* Container system */
+.container {
+    width: 90%;
+    max-width: 1500px;
+    margin: 0 auto;
+}

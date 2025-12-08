@@ -1,0 +1,279 @@
+/* ===========================
+   CONTACT SECTION
+=========================== */
+.contact {
+    padding-top: 140px;
+    padding-bottom: 140px;
+    background: var(--color-bg);
+    position: relative;
+}
+
+/* ===========================
+   LAYOUT GRID
+=========================== */
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+}
+
+@media (max-width: 1024px) {
+    .contact-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===========================
+   LEFT SIDE — INFORMATION
+=========================== */
+.contact-info {
+    padding-right: 40px;
+}
+
+@media (max-width: 1024px) {
+    .contact-info {
+        padding-right: 0;
+    }
+}
+
+.info-title {
+    font-size: 32px;
+    color: var(--color-text);
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.info-description {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--color-muted);
+    margin-bottom: 40px;
+}
+
+/* ===========================
+   INFO CARDS
+=========================== */
+.info-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-bottom: 40px;
+}
+
+.info-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(214, 166, 84, 0.15);
+    text-decoration: none;
+    transition: .35s ease;
+}
+
+.info-card:hover {
+    transform: translateX(10px);
+    border-color: var(--color-accent);
+    box-shadow: 0 8px 25px rgba(214, 166, 84, 0.25);
+}
+
+.info-icon {
+    width: 55px;
+    height: 55px;
+    background: rgba(214, 166, 84, 0.15);
+    border-radius: 50%;
+    color: var(--color-accent);
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-content h4 {
+    font-size: 18px;
+    color: var(--color-text);
+    margin-bottom: 4px;
+}
+
+.info-content p {
+    font-size: 14px;
+    color: var(--color-muted);
+}
+
+/* ===========================
+   SOCIAL LINKS
+=========================== */
+.social-links h4 {
+    margin-bottom: 16px;
+    color: var(--color-text);
+    font-size: 18px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 14px;
+}
+
+.social-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-muted);
+    transition: .35s ease;
+}
+
+.social-icon:hover {
+    background: var(--color-accent);
+    color: #000;
+    transform: translateY(-3px);
+}
+
+/* ===========================
+   RIGHT SIDE — CONTACT FORM
+=========================== */
+.contact-form-container {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(214, 166, 84, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.form-group label {
+    font-size: 12px;
+    color: var(--color-muted);
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--color-text);
+    font-size: 1rem;
+    transition: .35s ease;
+    font-family: inherit;
+}
+
+.form-group textarea {
+    resize: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 12px rgba(214, 166, 84, 0.3);
+}
+
+/* ===========================
+   CUSTOM DROPDOWN (DARK GOLD)
+=========================== */
+.dropdown-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.dropdown-container {
+    position: relative;
+}
+
+.dropdown-container select {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 50px;
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: var(--color-text) !important;
+}
+
+.dropdown-arrow {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--color-accent);
+    font-size: 0.9rem;
+    transition: transform 0.35s ease;
+}
+
+.dropdown-container select.filled + .dropdown-arrow {
+    transform: translateY(-50%) rotateX(180deg);
+}
+
+.dropdown-container select option {
+    background: var(--color-bg) !important;
+    color: var(--color-text) !important;
+    padding: 14px;
+}
+
+.dropdown-container select option:checked {
+    background: rgba(214, 166, 84, 0.22) !important;
+}
+
+.dropdown-container select:focus {
+    animation: dropdownOpen 0.25s ease forwards;
+}
+
+@keyframes dropdownOpen {
+    0% {
+        transform: scale(0.98);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ===========================
+   SUBMIT BUTTON
+=========================== */
+.submit-btn {
+    width: 100%;
+    padding: 18px;
+    font-size: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.submitting {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--color-text);
+    border-top-color: transparent;
+    border-radius: 50%;
+}
+
+.submitted {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #00ff9d;
+    font-weight: 600;
+}

@@ -1,0 +1,281 @@
+.app {
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--color-text);
+    background: var(--color-bg);
+}
+
+/* Hide default cursor – we use custom one */
+body {
+    cursor: none;
+}
+
+/* ===========================
+     BACKGROUND LAYERS
+  =========================== */
+
+.cinematic-bg {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 20% 0%, #1b1308 0%, transparent 40%),
+        radial-gradient(circle at 80% 100%, #221408 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, #050507 0%, #050507 60%, #020204 100%);
+    z-index: -4;
+}
+
+/* extra film grain on top of global */
+.noise-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    mix-blend-mode: soft-light;
+    background-image: url('https://i.imgur.com/8fK4ZqD.png');
+    z-index: -2;
+}
+
+/* vignette edges */
+.vignette-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at center, transparent 0%, transparent 50%, rgba(0, 0, 0, 0.8) 100%);
+    z-index: -1;
+}
+
+/* subtle grid */
+.grid-pattern {
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px),
+        linear-gradient(90deg,
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px);
+    background-size: 80px 80px, 80px 80px;
+    opacity: 0.3;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+    z-index: -3;
+}
+
+/* ===========================
+     GOLD DUST PARTICLES
+  =========================== */
+
+.particles-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--color-accent);
+    opacity: 0.5;
+    filter: blur(0.5px);
+    animation-name: floatParticle;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translate3d(0, 0, 0);
+        opacity: 0.2;
+    }
+
+    50% {
+        transform: translate3d(-20px, -40px, 0);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translate3d(20px, -80px, 0);
+        opacity: 0.2;
+    }
+}
+
+/* ===========================
+     CUSTOM CURSOR
+  =========================== */
+
+.custom-cursor {
+    position: fixed;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(214, 166, 84, 0.9);
+    box-shadow: 0 0 20px rgba(214, 166, 84, 0.6);
+    pointer-events: none;
+    z-index: 999;
+    transform-origin: center;
+    transition: transform 0.08s linear, opacity 0.2s ease-out;
+}
+
+/* ===========================
+     LOADER
+  =========================== */
+
+.cine-loader {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #111 0%, #050507 60%, #000 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.loader-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 1px solid rgba(214, 166, 84, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 0 30px rgba(214, 166, 84, 0.35);
+}
+
+.loader-icon .spin {
+    font-size: 32px;
+    color: var(--color-accent);
+    animation: spin 1s linear infinite;
+}
+
+.loader-title {
+    font-family: var(--font-title);
+    letter-spacing: 6px;
+    font-size: 20px;
+    color: var(--color-text);
+    margin-bottom: 6px;
+}
+
+.loader-subtext {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--color-muted);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.loader-bar {
+    width: 220px;
+    height: 3px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    border-radius: 999px;
+}
+
+.loader-bar-fill {
+    width: 60%;
+    height: 100%;
+    background: var(--color-accent);
+    animation: loadingBar 1.8s ease-in-out infinite;
+}
+
+/* ===========================
+     MAIN CONTENT + FADE-IN
+  =========================== */
+
+.main-content {
+    position: relative;
+    z-index: 10;
+}
+
+.fade-in {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* ===========================
+     SCROLL TO TOP BUTTON
+  =========================== */
+
+.scroll-top {
+    position: fixed;
+    right: 32px;
+    bottom: 32px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+    background: var(--color-accent);
+    color: #000;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(214, 166, 84, 0.35);
+    z-index: 50;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.scroll-top:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(214, 166, 84, 0.45);
+}
+
+/* ===========================
+     ANIMATIONS
+  =========================== */
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes loadingBar {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    50% {
+        transform: translateX(10%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===========================
+     RESPONSIVE
+  =========================== */
+
+@media (max-width: 768px) {
+    .scroll-top {
+        right: 20px;
+        bottom: 20px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .loader-title {
+        font-size: 18px;
+        letter-spacing: 4px;
+    }
+}
